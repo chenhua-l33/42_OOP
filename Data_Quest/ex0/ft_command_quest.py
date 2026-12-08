@@ -1,5 +1,6 @@
 import sys
 
+
 def parse_arg(args: list[str]) -> None:
     n = len(args)
     i = 1
