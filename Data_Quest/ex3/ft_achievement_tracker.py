@@ -13,7 +13,8 @@ if __name__ == "__main__":
     achievements = {"Crafting Genius", "Strategist", "World Savior",
                     "Speed Runner", "Survivor", "Master Explorer",
                     "Treasure Hunter", "Unstoppable", "First Steps",
-                    "Collector Supreme", "Untouchable", "Sharp Mind", "Boss Slayer"}
+                    "Collector Supreme", "Untouchable", "Sharp Mind",
+                    "Boss Slayer"}
     players = ["Alice", "Bob", "Charlie", "Dylan"]
     results = {}
     for player in players:
@@ -35,9 +36,3 @@ if __name__ == "__main__":
     print()
     for player in players:
         print(f"{player} is missing: {achievements - results[player]}")
-
-
-
-
-
-

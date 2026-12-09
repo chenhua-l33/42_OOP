@@ -2,21 +2,25 @@ from typing import Generator
 import random
 
 
-def gen_event(players: list[str], actions: list[str]) -> Generator[tuple[str, str], None, None]:
+def gen_event(players: list[str],
+              actions: list[str]) -> Generator[tuple[str, str], None, None]:
     while True:
         yield random.choice(players), random.choice(actions)
 
 
-def consume_event(events: list[tuple[str, str]]) -> Generator[tuple[str, str], None, None]:
+def consume_event(events: list[tuple[str, str]]) -> Generator[
+        tuple[str, str], None, None]:
     while events:
         index = random.randrange(len(events))
         event = events[index]
         events[:] = events[:index] + events[index + 1:]
         yield event
 
+
 if __name__ == "__main__":
     print("=== Game Data Stream Processor ===")
-    actions = ["run", "eat", "sleep", "grab", "move", "climb", "swim", "release"]
+    actions = ["run", "eat", "sleep", "grab",
+               "move", "climb", "swim", "release"]
     players = ["alice", "bob", "charlie", "dylan"]
     event = gen_event(players, actions)
     for i in range(1000):
@@ -27,4 +31,3 @@ if __name__ == "__main__":
     for event in consume_event(events):
         print(f"Got event from list: {event}")
         print(f"Remains in list: {events}")
-

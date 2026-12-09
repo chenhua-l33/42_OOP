@@ -23,7 +23,7 @@ def display_inventory(args: list[str]) -> dict[str, int]:
                         ok = False
                         print(f"Quantity error for '{key}': {e}")
             j += 1
-        if key in inventory or ok == False:
+        if key in inventory or not ok:
             pass
         elif value is None:
             print(f"Error - invalid parameter '{args[i]}'")
@@ -55,5 +55,5 @@ def display_inventory(args: list[str]) -> dict[str, int]:
 if __name__ == "__main__":
     print("=== Inventory System Analysis ===")
     inventory = display_inventory(sys.argv)
-    inventory.update({"magic_item":1})
+    inventory.update({"magic_item": 1})
     print(f"Updated inventory: {inventory}")
