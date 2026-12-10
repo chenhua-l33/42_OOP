@@ -1,6 +1,4 @@
 import sys
-import typing
-from typing import IO
 
 
 if __name__ == "__main__":
@@ -23,7 +21,7 @@ if __name__ == "__main__":
                 new_f += [line.rstrip("\n") + "#\n"]
             print("---")
             file.close()
-            print(f"File '{f_name}'closed.")
+            print(f"File '{f_name}' closed.")
             print()
             print("Transform data:")
             print("---")

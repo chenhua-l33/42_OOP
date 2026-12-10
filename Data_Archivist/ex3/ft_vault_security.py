@@ -1,4 +1,5 @@
-def secure_archive(f_name: str, action: str, content: str = "") -> tuple[bool, str]:
+def secure_archive(f_name: str, action: str,
+                   content: str = "") -> tuple[bool, str]:
     ok = True
     con = None
     err = None

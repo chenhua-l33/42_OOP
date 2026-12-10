@@ -1,12 +1,10 @@
 import sys
-import typing
-from typing import IO
 
 
 if __name__ == "__main__":
     args = sys.argv
     if len(args) == 1:
-        print(f"Usage: {args[0]} <file>") 
+        print(f"Usage: {args[0]} <file>")
     else:
         print("=== Cyber Archives Recovery ===")
         f_name = args[1]
@@ -17,8 +15,7 @@ if __name__ == "__main__":
             print(f"Error opening file '{f_name}': {e}")
         else:
             print("---")
-            print(file.read())
+            print(file.read(), end="")
             print("---")
             file.close()
-            print(f"File '{f_name}'closed.")
-
+            print(f"File '{f_name}' closed.")

@@ -1,6 +1,4 @@
 import sys
-import typing
-from typing import IO
 
 
 if __name__ == "__main__":
@@ -14,7 +12,8 @@ if __name__ == "__main__":
         try:
             file = open(f_name, "r")
         except (FileNotFoundError, PermissionError) as e:
-            print(f"[STDERR] Error opening file '{f_name}': {e}", file=sys.stderr)
+            print(f"[STDERR] Error opening file '{f_name}': "
+                  f"{e}", file=sys.stderr)
         else:
             print("---")
             new_f = []
@@ -23,7 +22,7 @@ if __name__ == "__main__":
                 new_f += [line.rstrip("\n") + "#\n"]
             print("---")
             file.close()
-            print(f"File '{f_name}'closed.")
+            print(f"File '{f_name}' closed.")
             print()
             print("Transform data:")
             print("---")
@@ -39,7 +38,8 @@ if __name__ == "__main__":
                     newf = open(newf_name, "w")
                     print(f"Saving data to {newf_name}")
                 except (FileNotFoundError, PermissionError) as e:
-                    print(f"[STDERR] Error opening file '{newf_name}': {e}", file=sys.stderr)
+                    print(f"[STDERR] Error opening file '{newf_name}': "
+                          f"{e}", file=sys.stderr)
                     print("Data not saved")
                 else:
                     for line in new_f:
