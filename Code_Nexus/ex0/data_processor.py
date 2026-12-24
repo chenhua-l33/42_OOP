@@ -2,7 +2,9 @@ from abc import ABC, abstractmethod
 import typing
 
 
-def DataProcessor(ABC):
+class DataProcessor(ABC):
+    def __init__(self):
+        self._storage: list[str] = []
     
     @abstractmethod
     def validate(self, data: Any) -> bool:
@@ -15,7 +17,7 @@ def DataProcessor(ABC):
     def output(self) -> tuple[int, str]:
         pass
 
-def NumericProcessor(DataProcessor):
+class NumericProcessor(DataProcessor):
     def validate(self, data: Any) -> bool:
         if isinstance(data, (int, float)):
             return True
@@ -26,7 +28,7 @@ def NumericProcessor(DataProcessor):
     def ingest(self, data: int | float | list[int | float]) -> None:
 
 
-def TextProcessor(DataProcessor):
+class TextProcessor(DataProcessor):
     def validate(self, data: Any) -> bool:
         if isinstance(data, str):
             return True
@@ -37,7 +39,7 @@ def TextProcessor(DataProcessor):
     def ingest(self, data: str | list[str]) -> None:
 
 
-def LogProcessor(DataProcessor):
+class LogProcessor(DataProcessor):
     def validate(self, data: Any) -> bool:
         if isinstance(data, dict):
             return all(isinstance(k, str) and isinstance(v, str) for k, v in data.items())
@@ -48,3 +50,10 @@ def LogProcessor(DataProcessor):
         return False
 
     def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
+
+
+if __name__ == "__main__":
+    print("=== Code Nexus - Data Processor ===")
+    print()
+    print("Testing Numeric Processor...")
+    print(f"Trying to validate input '42': {}")
