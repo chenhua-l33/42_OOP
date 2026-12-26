@@ -1,7 +1,7 @@
 def count_days(n: int):
-    if n != 1:
+    if n >= 1:
         count_days(n - 1)
-    print(f"Day {n}")
+        print(f"Day {n}")
 
 
 def ft_count_harvest_recursive():
